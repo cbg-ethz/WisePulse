@@ -36,7 +36,8 @@ server {
         return 302 "https://wastewater-analytics.previews.chaoran.name/#/positions?pos=23012";
     }
 
-    listen 443 ssl http2;
+    listen 443 ssl;
+    http2 on;
     ssl_certificate {{ nginx_ssl_certificate_path }};
     ssl_certificate_key {{ nginx_ssl_certificate_key_path }};   
     include /etc/nginx/snippets/ssl-params.conf; 
